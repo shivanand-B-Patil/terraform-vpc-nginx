@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 \# Terraform AWS VPC \& Nginx Web Server 🚀
 
 
@@ -295,3 +296,7 @@ Makes your GitHub profile professional
 
 Easy to explain in interviews
 
+=======
+# terraform-vpc-nginx
+Infrastructure as Code project using Terraform to provision an AWS VPC with a public subnet and deploy an EC2-based Nginx web server, fully automated and reproducible.
+>>>>>>> 6c73e34b633a16fd01c352b3473e5c11b70e349b

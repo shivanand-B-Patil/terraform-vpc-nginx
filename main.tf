@@ -1,11 +1,11 @@
 # Provider tells Terraform which cloud to talk to
 provider "aws" {
-  region = "ap-south-1"
+  region = var.aws_region
 }
 
 # 1. Create VPC
 resource "aws_vpc" "my_lab_vpc" {
-  cidr_block = "10.0.0.0/16"
+  cidr_block = var.vpc_cidr
 
   tags = {
     Name = "Shivanand-DevOps-VPC"
@@ -15,7 +15,7 @@ resource "aws_vpc" "my_lab_vpc" {
 # 2. Create Public Subnet
 resource "aws_subnet" "my_public_subnet" {
   vpc_id                  = aws_vpc.my_lab_vpc.id
-  cidr_block              = "10.0.1.0/24"
+  cidr_block              = var.subnet_cidr
   map_public_ip_on_launch = true
 
   tags = {
@@ -85,7 +85,7 @@ resource "aws_security_group" "my_web_sg" {
 # 8. Create EC2 Instance (The Server)
 resource "aws_instance" "my_web_server" {
   ami           = "ami-087d1c9a513324697" # CHECK in your console
-  instance_type = "t3.micro"
+  instance_type = var.instance_type
   subnet_id     = aws_subnet.my_public_subnet.id
 
   vpc_security_group_ids = [aws_security_group.my_web_sg.id]
